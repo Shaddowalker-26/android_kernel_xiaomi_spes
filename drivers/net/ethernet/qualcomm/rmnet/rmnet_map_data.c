@@ -413,6 +413,7 @@ struct sk_buff *rmnet_map_deaggregate(struct sk_buff *skb,
 	     RMNET_MAP_HEADER_TYPE_COALESCING)
 		return skb;
 
+
 	if (skb_is_nonlinear(skb)) {
 		skb_frag_t *frag0 = skb_shinfo(skb)->frags;
 		struct page *page = skb_frag_page(frag0);
@@ -420,6 +421,7 @@ struct sk_buff *rmnet_map_deaggregate(struct sk_buff *skb,
 		skbn = alloc_skb(RMNET_MAP_DEAGGR_HEADROOM, GFP_ATOMIC);
 		if (!skbn)
 			return NULL;
+		skbn->dev = skb->dev;
 
 		skb_append_pagefrags(skbn, page, frag0->page_offset,
 				     packet_len);
@@ -430,13 +432,21 @@ struct sk_buff *rmnet_map_deaggregate(struct sk_buff *skb,
 				 GFP_ATOMIC);
 		if (!skbn)
 			return NULL;
+		skbn->dev = skb->dev;
 
 		skb_reserve(skbn, RMNET_MAP_DEAGGR_HEADROOM);
 		skb_put(skbn, packet_len);
 		memcpy(skbn->data, data, packet_len);
 	}
+	skb_pull(skb, packet_len);
 
 	pskb_pull(skb, packet_len);
+	skbn->dev = skb->dev;
+	skb_reserve(skbn, RMNET_MAP_DEAGGR_HEADROOM);
+	skb_put(skbn, packet_len);
+	memcpy(skbn->data, skb->data, packet_len);
+	skb_pull(skb, packet_len);
+
 
 	return skbn;
 }
