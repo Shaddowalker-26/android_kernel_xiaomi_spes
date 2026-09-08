@@ -1848,15 +1848,16 @@ bool bpf_prog_array_compatible(struct bpf_array *array,
 		/* There's no owner yet where we could check for
 		 * compatibility.
 		 */
-		array->aux->owner.type  = fp->type;
-		array->aux->owner.jited = fp->jited;
-		ret = true;
-	} else {
-		ret = array->aux->owner.type  == fp->type &&
-		      array->aux->owner.jited == fp->jited;
+		array->owner_prog_type = fp->type;
+		array->owner_jited = fp->jited;
+		array->owner_attach_type = fp->expected_attach_type;
+
+		return true;
 	}
-	spin_unlock(&array->aux->owner.lock);
-	return ret;
+
+	return array->owner_prog_type == fp->type &&
+	       array->owner_jited == fp->jited &&
+	       array->owner_attach_type == fp->expected_attach_type;
 }
 
 static int bpf_check_tail_call(const struct bpf_prog *fp)
