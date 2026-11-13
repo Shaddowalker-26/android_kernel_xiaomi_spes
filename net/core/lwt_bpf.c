@@ -157,6 +157,7 @@ static int bpf_output(struct net *net, struct sock *sk, struct sk_buff *skb)
 	return dst->lwtstate->orig_output(net, sk, skb);
 }
 
+
 static int xmit_check_hhlen(struct sk_buff *skb, int hh_len)
 {
 	if (skb_headroom(skb) < hh_len) {
@@ -279,6 +280,7 @@ static int bpf_xmit(struct sk_buff *skb)
 		ret = run_lwt_bpf(skb, &bpf->xmit, dst, CAN_REDIRECT);
 		switch (ret) {
 		case BPF_OK:
+
 			/* If the header changed, e.g. via bpf_lwt_push_encap,
 			 * BPF_LWT_REROUTE below should have been used if the
 			 * protocol was also changed.
@@ -294,7 +296,6 @@ static int bpf_xmit(struct sk_buff *skb)
 			 * made before LWT xmit.
 			 */
 			ret = xmit_check_hhlen(skb, hh_len);
-
 			if (unlikely(ret))
 				return ret;
 

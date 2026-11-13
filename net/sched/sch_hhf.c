@@ -548,6 +548,7 @@ static int hhf_change(struct Qdisc *sch, struct nlattr *opt,
 
 	err = nla_parse_nested_deprecated(tb, TCA_HHF_MAX, opt, hhf_policy,
 					  NULL);
+
 	if (err < 0)
 		return err;
 

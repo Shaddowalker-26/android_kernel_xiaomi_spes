@@ -3178,7 +3178,6 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
 	if (unlikely(error))
 		goto bad_swap;
 
-
 	inode_lock(inode);
 	if (IS_SWAPFILE(inode)) {
 		error = -EBUSY;
