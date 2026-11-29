@@ -1837,7 +1837,6 @@ static unsigned int __bpf_prog_ret0_warn(const void *ctx,
 bool bpf_prog_array_compatible(struct bpf_array *array,
 			       const struct bpf_prog *fp)
 {
-	bool ret;
 
 	if (fp->kprobe_override)
 		return false;

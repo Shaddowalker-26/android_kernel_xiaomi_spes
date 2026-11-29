@@ -1041,7 +1041,7 @@ static inline int bpf_struct_ops_map_sys_lookup_elem(struct bpf_map *map,
 struct bpf_array {
 	struct bpf_map map;
 	u32 elem_size;
-	u32 index_mask
+	u32 index_mask;
 	struct bpf_array_aux *aux;
 	/* 'ownership' of prog_array is claimed by the first program that
 	 * is going to use this map or by the first program which FD is stored

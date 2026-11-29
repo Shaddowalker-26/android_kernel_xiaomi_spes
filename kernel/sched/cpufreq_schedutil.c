@@ -80,6 +80,12 @@ static void sugov_update_rate_limit_us(struct sugov_policy *sg_policy)
 		(s64)sg_policy->tunables->rate_limit_us * NSEC_PER_USEC;
 }
 
+static bool sugov_should_rate_limit(struct sugov_policy *sg_policy, u64 time)
+{
+        s64 delta_ns = time - sg_policy->last_freq_update_time;
+
+        return delta_ns < sg_policy->freq_update_delay_ns;
+}
 static bool sugov_should_update_freq(struct sugov_policy *sg_policy, u64 time)
 {
 	/*
